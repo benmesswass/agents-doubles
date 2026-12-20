@@ -3,6 +3,7 @@
 
   // ---------- état et outils ----------
   const app = document.getElementById('app');
+  const INITIAL_TITLE = document.title; // titre référencé de l'accueil
   const toastEl = document.getElementById('toast');
   const connEl = document.getElementById('conn');
   const socket = io(); // HTTP d'abord puis WebSocket : marche aussi derrière les réseaux qui bloquent les WebSockets
@@ -32,7 +33,7 @@
   function applyLang() {
     document.documentElement.lang = lang();
     document.documentElement.dir = L().dir;
-    document.title = t('title');
+    document.title = !S && lang() === 'fr' ? INITIAL_TITLE : t('title');
     connEl.textContent = t('conn');
   }
 
@@ -150,7 +151,9 @@
       </form>
       ${s?.code && s.code !== PATH_CODE ? `<button class="resume" data-act="resume">${t('resume')} <b>${esc(s.code)}</b></button>` : ''}
       ${rulesBlock()}
-      <p class="foot">${t('foot')} · <a href="#" data-cookies>${t('cookies')}</a></p>
+      <p class="foot">${lang() === 'ar'
+        ? `<a href="https://agentsdoubles.onrender.com/ar/">${t('siteAbout')}</a>`
+        : `<a href="https://agentsdoubles.onrender.com/regles/">Règles complètes</a> · <a href="https://agentsdoubles.onrender.com/faq/">Questions</a>`}<br>${t('foot')} · <a href="#" data-cookies>${t('cookies')}</a></p>
     </section>`;
   }
 
