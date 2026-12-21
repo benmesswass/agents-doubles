@@ -158,3 +158,11 @@ html[lang=ar] .card { font-size: clamp(12px, 3.6vw, 18px); }
 .history li.blue { background: var(--blue-soft); color: #a8c6ff; }
 .log { padding-inline-start: 20px; display: grid; gap: 3px; color: var(--muted); font-size: 15px; }
 .log li:first-child { color: var(--ink); }
+
+/* Boucle virale : WhatsApp, QR d'invitation, autres jeux (écran de résultat). */
+.btn.wa { background: #25d366; color: #0b2e1f; text-decoration: none; }
+.invite .qr { background: #fff; border-radius: 14px; padding: 10px; line-height: 0; }
+.invite .qr svg { width: 176px; height: 176px; display: block; }
+.cross-sell { display: grid; gap: 8px; margin-top: 18px; text-align: left; }
+.cross-sell h3 { margin: 10px 0 2px; }
+.cross-sell a { text-decoration: none; }

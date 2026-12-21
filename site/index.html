@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Agents Doubles", "url": "https://agentsdoubles.onrender.com/", "inLanguage": "fr"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Agents Doubles", "url": "https://agentsdoubles.onrender.com/", "description": "Deux équipes, 25 mots, un indice à la fois : un jeu d'association de mots en ligne, en français ou en arabe, de 4 à 16 joueurs. Gratuit et sans inscription.", "image": "https://agentsdoubles.onrender.com/og.png", "inLanguage": ["fr", "ar"], "genre": "Mots, équipes", "gamePlatform": "Web browser", "playMode": "MultiPlayer", "isAccessibleForFree": true, "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 4, "maxValue": 16}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://agents-doubles.onrender.com/"}}</script>
 </head>
 <body>
 <div class="wrap">
@@ -51,5 +52,14 @@
 </footer>
 </div>
 <script src="/analytics.js"></script>
+<script>
+// Pré-réveil de l'app en arrière-plan, différé après le chargement de la page :
+// le clic « Jouer maintenant » arrive sur un serveur déjà réveillé.
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    try { fetch('https://agents-doubles.onrender.com/healthz', { mode: 'no-cors', cache: 'no-store' }).catch(function () {}); } catch (e) {}
+  }, 1200);
+});
+</script>
 </body>
 </html>
